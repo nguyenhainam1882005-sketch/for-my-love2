@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <title>For My Love 💕</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #fdecef;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* ===== SCREEN 1 (To hơn 30%) ===== */
+    .card {
+      background: #fff;
+      width: 420px;
+      padding: 32px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 240px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      color: #d6336c;
+      font-size: 32px;
+    }
+
+    p {
+      color: #666;
+      font-size: 16px;
+      margin: 10px 0 25px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 28px;
+      border-radius: 24px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .yes {
+      background: #ff6b9c;
+      color: #fff;
+    }
+
+    .no {
+      background: #eee;
+      color: #444;
+    }
+
+    /* ===== POPUP CHUNG ===== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.3);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+      padding: 20px;
+    }
+
+    .popup {
+      background: #fff;
+      width: 260px;
+      padding: 20px;
+      border-radius: 16px;
+      text-align: center;
+      position: relative;
+      animation: pop 0.25s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup img {
+      width: 80px;
+      margin-bottom: 10px;
+    }
+
+    .popup h3 {
+      margin: 5px 0;
+      color: #ff4d6d;
+    }
+
+    .popup p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .sorry-btn {
+      margin-top: 12px;
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .close {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      cursor: pointer;
+      font-size: 20px;
+      color: #aaa;
+      z-index: 5;
+    }
+
+    /* ===== SCREEN 2 ===== */
+    .newyear {
+      background: radial-gradient(circle at top, #3b0a2a, #0a0014);
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .ny-title {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      font-family: 'Great Vibes', cursive; 
+      font-size: 60px;
+      color: #ffd166;
+      flex-wrap: wrap;
+      font-weight: normal;
+      text-shadow: 0 0 10px rgba(255, 209, 102, 0.5);
+    }
+
+    .fire-emoji {
+      font-size: 40px;
+      animation: bounce 1s infinite;
+    }
+
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0); }
+    }
+
+    .newyear h3 {
+      font-size: 28px;
+      color: #ff8fab;
+      margin: 10px 0;
+    }
+
+    .newyear p {
+      font-size: 16px;
+      color: #f1c6d3;
+      margin: 20px 0 30px;
+      max-width: 80%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .gift-btn {
+      background: #ff4d6d;
+      color: white;
+      padding: 16px 32px;
+      border-radius: 30px;
+      font-size: 18px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 77, 109, 0.5);
+    }
+
+    /* ===== SCREEN 3 ===== */
+    .gifts {
+      background: #fdecef;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .gifts h2 {
+      color: #d6336c;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    .gift-list {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .gift-item {
+      background: white;
+      width: 120px;
+      padding: 20px 10px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gift-item:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+    }
+
+    .gift-item span {
+      font-size: 40px;
+      display: block;
+    }
+    
+    .gift-item p {
+        margin-bottom: 0;
+        font-weight: 500;
+        font-size: 14px;
+        margin-top: 5px;
+    }
+
+    /* --- Nút bấm mới "Ấn vào đây" --- */
+    .click-me-text {
+      margin-top: 30px;
+      color: #d6336c;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      animation: pulseText 1.5s infinite;
+      padding: 10px;
+    }
+
+    @keyframes pulseText {
+      0% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.1); }
+      100% { opacity: 0.6; transform: scale(1); }
+    }
+
+    /* ===== POPUP BALANCE (MỚI) ===== */
+    .balance-popup {
+      width: 320px !important;
+    }
+
+    .balance-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: 55px;
+      color: #ffb703; /* Màu vàng Gold */
+      margin: 20px 0;
+      line-height: 1.2;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .balance-sub {
+      font-size: 14px;
+      color: #888;
+      font-style: italic;
+    }
+
+    /* ===== FLOWER POPUP ===== */
+    .flower-popup {
+      width: 360px !important;
+    }
+
+    .flower-popup img {
+      width: 100%;
+      max-width: 100%;
+      margin-top: 25px;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .flower-popup img.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ===== LOVE LETTER ===== */
+    #letterPopup .popup {
+      background: transparent;
+      box-shadow: none;
+      width: 100%;
+      max-width: 580px;
+      padding: 30px;
+      display: flex;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    #letterPopup .envelope {
+      width: 100%;
+      max-width: 450px;
+      height: 280px;
+      position: relative;
+    }
+
+    #letterPopup .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: #ffb3c6;
+      border-radius: 16px;
+      z-index: 1;
+    }
+
+    #letterPopup .envelope-front {
+      position: absolute;
+      inset: 0;
+      background: #ff8fab;
+      clip-path: polygon(0 0, 100% 0, 50% 60%);
+      transform-origin: top;
+      animation: openEnvelope 1s ease forwards;
+      z-index: 3;
+    }
+
+    #letterPopup .letter {
+      position: absolute;
+      top: 24px;
+      left: 5%;
+      width: 90%;
+      min-height: 180px;
+      padding: 20px 18px 26px;
+      background: #fff;
+      border-radius: 12px;
+      font-family: 'Comic Sans MS', 'Segoe Script', cursive;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #444;
+      transform: translateY(50px);
+      opacity: 0;
+      animation: letterUp 1s ease forwards;
+      animation-delay: 0.6s;
+      z-index: 2;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    @keyframes openEnvelope {
+      to { transform: rotateX(180deg); }
+    }
+
+    @keyframes letterUp {
+      to { transform: translateY(-40px); opacity: 1; }
+    }
+
+    /* ===== MUSIC POPUP ===== */
+    .music-popup {
+      width: 460px !important;
+    }
+
+    .music-popup iframe {
+      width: 100%;
+      height: 260px;
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+
+    /* ===== GALLERY POPUP ===== */
+    .gallery-popup {
+        width: 95%; 
+        max-width: 1100px !important;
+        padding: 30px;
+    }
+    
+    .gallery-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 25px;
+        margin-top: 25px;
+    }
+
+    .gallery-container img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover; 
+        border-radius: 16px;
+        border: 6px solid #ffffff;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        transition: transform 0.3s ease;
+    }
+
+    .gallery-container img:hover {
+        transform: scale(1.05);
+    }
+
+    /* ===== HEART FLOATING ===== */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      opacity: 0.8;
+      pointer-events: none;
+      animation: floatUp 6s linear forwards;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-120vh) scale(1.6);
+        opacity: 0;
+      }
+    }
+    
+    @media (max-width: 480px) {
+        .card { width: 90%; padding: 20px; }
+        .card img { width: 100%; }
+        .ny-title { font-size: 40px; }
+        .music-popup, .flower-popup, .balance-popup { width: 90% !important; }
+        #letterPopup .envelope { height: 220px; }
+        #letterPopup .letter { font-size: 12px; padding: 15px; min-height: 150px; }
+        .gallery-container { grid-template-columns: repeat(2, 1fr); gap: 10px; } 
+        .gallery-container img { height: 140px; border-width: 4px; }
+        .balance-text { font-size: 40px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="screen active" id="screen1">
+    <div class="card">
+      <img src="https://i.pinimg.com/736x/74/2e/15/742e1531a34e2ea5a4c23e5bbcfa669f.jpg">
+      <h1>Hế lô bé yêu 💕</h1>
+      <p>Anh có vài thứ nhảm nhí cho bé đâyyy</p>
+      <div class="buttons">
+        <button class="yes" onclick="goYes()">YES 💗</button>
+        <button class="no" onclick="showPopup()">NO ✌️</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="popup">
+      <span class="close" onclick="closePopup()">×</span>
+      <img src="https://i.pinimg.com/736x/cf/db/44/cfdb446d79a7787eb02794645208817f.jpg">
+      <h3>Cô chọn cái gì đấy? 😾</h3>
+      <p>Phải chọn yes chứ? 💥😤</p>
+      <button class="sorry-btn" onclick="closePopup()">Chọn lại mau 😠</button>
+    </div>
+  </div>
+
+  <div class="screen newyear" id="screen2">
+    <div class="ny-title">
+      Happy New Yearrrr
+    </div>
+    <h3>My Love 💖</h3>
+    <p>Cảm ơn bé yêu đã ở bên anh suốt cả năm qua nháaaaa.</p>
+    <button class="gift-btn" onclick="openGifts()">Quà của bé yêu đây ạ🎁</button>
+  </div>
+
+  <div class="screen gifts" id="screen3">
+    <h2>Gifts for bbi 🎁</h2>
+    <div class="gift-list">
+      <div class="gift-item" onclick="openMusic()">
+        <span>🎵</span>
+        <p>Our Song</p>
+      </div>
+      <div class="gift-item" onclick="openLetter()">
+        <span>💌</span>
+        <p>Love Letter</p>
+      </div>
+      <div class="gift-item" onclick="openFlower()">
+        <span>🌹</span>
+        <p>For You</p>
+      </div>
+      <div class="gift-item" onclick="openGallery()">
+        <span>📸</span>
+        <p>Our Pictures</p>
+      </div>
+    </div>
+    
+    <div class="click-me-text" onclick="openBalance()">
+      👉 Ấn vào đây nèee 👈
+    </div>
+  </div>
+
+  <div class="overlay" id="flowerPopup">
+    <div class="popup flower-popup">
+      <span class="close" onclick="closeFlower()">×</span>
+      <h3>A Bouquet for You 💐</h3>
+      <img id="sunflower"
+           src="https://hoatuoihoangnga.com/data/uploads/news/2d/bo-hoa-huong-duong-1578976479130.jpg?v=1578976479">
+    </div>
+  </div>
+
+  <div class="overlay" id="letterPopup" onclick="closeLetter(event)">
+    <div class="popup letter-popup">
+      <div class="envelope">
+        <div class="envelope-back"></div>
+        <div class="letter">
+          Chúc bé yêu năm mới vui vẻ nhéee💖<br>
+          Hi vọng bé có thể bỏ qua những lần anh occho và sẽ yêu anh nhiều hơn ạ<br>
+          Anh cũng sẽ cố gắng thay đổi bản thân không xấu tính với bé nữa<br>
+          Ước gì năm sau mình có thể đón giao thừa với nhau nhỉ? <br>
+          Bé cũng đừng lo khi phải yêu xa vì anh sẽ không để ý ai ngoài bé đâu ạ<br>
+          Anh yêu bé nhiều lắmmm 💌
+        </div>
+        <div class="envelope-front"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="musicPopup">
+    <div class="popup music-popup">
+      <span class="close" onclick="closeMusic()">×</span>
+      <h3>Our Song 💖</h3>
+      <div id="ytContainer"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="galleryPopup">
+    <div class="popup gallery-popup">
+      <span class="close" onclick="closeGallery()">×</span>
+      <h3>Our Memories 📸💕</h3>
+      <div class="gallery-container">
+        <img src="https://i.ibb.co/CNHZ4cc/76b574d4-181c-4ba8-9ef5-39570956022c.jpg" alt="Memories 1">
+        <img src="https://i.ibb.co/G4FtHSkF/2b63ce84-f41c-454a-85df-2433a9dbee43.jpg" alt="Memories 2">
+        <img src="https://i.ibb.co/6R8VZywn/d4f64b5f-552f-45de-94f0-e1dcbe0a8da3.jpg" alt="Memories 3">
+        <img src="https://i.ibb.co/3958QDdZ/c09e8e51-e013-487d-bbaf-84ff1d90a994.jpg" alt="Memories 4">
+        <img src="https://i.ibb.co/XcCkj7N/c7da95cc-ab98-4829-b0b4-4c56f1015769.jpg" alt="Memories 5">
+        <img src="https://i.ibb.co/FkjnW5q1/98b6d2ac-4fcc-42b2-84ef-8cfb09c2930e.jpg" alt="Memories 6">
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="balancePopup">
+    <div class="popup balance-popup">
+      <span class="close" onclick="closeBalance()">×</span>
+      <h3>Ting ting! 💸</h3>
+      <div class="balance-text">Check ur balance</div>
+      <p class="balance-sub">Vào check tài khoản đi nha bé ơi :v</p>
+    </div>
+  </div>
+
+  <script>
+    const screen1 = document.getElementById("screen1");
+    const screen2 = document.getElementById("screen2");
+    const screen3 = document.getElementById("screen3");
+    const overlay = document.getElementById("overlay");
+
+    function goYes() {
+      screen1.classList.remove("active");
+      screen2.classList.add("active");
+    }
+
+    function showPopup() {
+      overlay.style.display = "flex";
+    }
+
+    function closePopup() {
+      overlay.style.display = "none";
+    }
+
+    function openGifts() {
+      screen2.classList.remove("active");
+      screen3.classList.add("active");
+    }
+
+    function openFlower() {
+      const popup = document.getElementById("flowerPopup");
+      const flower = document.getElementById("sunflower");
+      popup.style.display = "flex";
+      flower.classList.remove("show");
+      setTimeout(() => flower.classList.add("show"), 100);
+    }
+
+    function closeFlower() {
+      document.getElementById("flowerPopup").style.display = "none";
+    }
+
+    function openLetter() {
+      document.getElementById("letterPopup").style.display = "flex";
+    }
+
+    function closeLetter(e) {
+      if (e.target.id === "letterPopup" || e.target.classList.contains('close')) {
+        document.getElementById("letterPopup").style.display = "none";
+      }
+    }
+
+    function openMusic() {
+      document.getElementById("musicPopup").style.display = "flex";
+      document.getElementById("ytContainer").innerHTML = `
+        <iframe 
+          src="https://www.youtube.com/embed/eLppcrYuNf8?autoplay=1&playsinline=1"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>`;
+    }
+
+    function closeMusic() {
+      document.getElementById("musicPopup").style.display = "none";
+      document.getElementById("ytContainer").innerHTML = "";
+    }
+
+    function openGallery() {
+      document.getElementById("galleryPopup").style.display = "flex";
+    }
+
+    function closeGallery() {
+      document.getElementById("galleryPopup").style.display = "none";
+    }
+
+    /* MỚI: JS CHO BALANCE POPUP */
+    function openBalance() {
+      document.getElementById("balancePopup").style.display = "flex";
+    }
+
+    function closeBalance() {
+      document.getElementById("balancePopup").style.display = "none";
+    }
+
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = 14 + Math.random() * 20 + "px";
+      heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }, 400);
+  </script>
+
+</body>
+</html>
